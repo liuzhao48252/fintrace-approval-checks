@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinTrace HK · Filing revision checks</title>
+<meta name="description" content="Test six synthetic filing revisions. Compare stopping a release with sending it to the right reviewer or waiting for evidence.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "FinTrace HK \u00b7 Approval checks after a filing revision", "description": "Six synthetic English events about filing revisions, with expected decisions, recorded predictions and a scorer that separates stopping a release from choosing how to handle it.", "creator": {"@type": "Person", "name": "Zhao Liu", "url": "https://orcid.org/0009-0005-0777-8071"}, "version": "1.0.0", "datePublished": "2026-12-23", "inLanguage": "en", "keywords": ["financial documents", "document revision", "model evaluation", "synthetic data"], "isAccessibleForFree": true, "sameAs": "https://github.com/liuzhao48252/fintrace-approval-checks/releases/tag/v1.0.0", "distribution": [{"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://github.com/liuzhao48252/fintrace-approval-checks/archive/refs/tags/v1.0.0.zip"}]}</script>
+<style>
+:root{color-scheme:light;--paper:#f6f6f0;--ink:#112f32;--muted:#4a6363;--rule:#ced8d4;--good:#006d58;--warn:#9c3d0d;--sand:#fff0dc;--sea:#d7efe4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:22px clamp(16px,4vw,46px) 44px}
+header,nav,.line,.controls,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+a{color:#006451;text-underline-offset:4px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #99aeaa;border-radius:7px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#edf8f3;border-color:#006451}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #187ab8;outline-offset:3px}
+header{padding-bottom:15px;border-bottom:1px solid var(--rule)}
+header strong{font-size:20px;letter-spacing:-.6px}header b{color:#008165}
+nav{font-size:14px;font-weight:550;gap:17px}
+h1{font:normal clamp(31px,4.4vw,49px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:26px 0 12px;max-width:860px}
+p{margin:8px 0} .intro{color:var(--muted);max-width:830px}
+.scores{display:grid;grid-template-columns:1fr 1fr 1.6fr;margin:23px 0;gap:1px;background:#486362;border-radius:12px;overflow:hidden;color:white}
+.scores>div{background:var(--ink);padding:15px 21px;display:flex;flex-direction:column;justify-content:center}
+small,.tag,footer,nav,button,select{font-size:14px}
+.scores small{color:#c8e5df}.scores b{font-size:34px;line-height:1.25;letter-spacing:-.035em}.scores em{font:normal 16px system-ui;color:#c8e5df}
+.bars{display:flex;gap:4px;margin-top:9px}.bars i{height:5px;flex:1;background:#f5bb77;border-radius:3px}.bars i.ok{background:#68dbba}
+#hint{font-size:15px}.controls{margin-bottom:12px}.line{justify-content:flex-start;gap:7px}
+h2{font-size:21px;letter-spacing:-.5px;margin:0}
+.case{display:grid;grid-template-columns:40px minmax(0,1fr) 116px 201px;align-items:center;gap:15px;border-top:1px solid var(--rule);padding:14px 0}
+.case b{font:600 14px ui-monospace,monospace;color:var(--muted)}
+.case select{width:100%;font-weight:600}.case span{display:block;font-size:15px}
+.case .tag{font-weight:550;text-align:center;font-size:13px;line-height:1.5;background:var(--sand);color:var(--warn);padding:7px;border-radius:6px}
+.case .ok{color:var(--good);background:var(--sea)}.case .tag span{font-size:12px;font-weight:450}
+.keys{padding:0 0 12px;font-size:14px;color:var(--muted)}
+details{margin:10px 0 20px;border-block:1px solid var(--rule);padding:13px 0;color:var(--muted);font-size:15px}
+summary{font-weight:650;cursor:pointer;color:var(--ink)}
+footer{color:var(--muted)} .scope{font-size:13px;color:var(--muted);margin:16px 0 0}
+@media(max-width:750px){.case{grid-template-columns:1fr 1.45fr;gap:10px}.case b{grid-column:1/-1}.case>span:first-of-type{grid-column:1/-1}.scores{grid-template-columns:1fr 1fr}.scores>div{padding:13px}.scores>div:last-child{grid-column:1/-1}.scores small{font-size:13px}button,select{min-height:42px}.line{gap:6px}.line button{padding:7px 9px}nav{gap:12px}header{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><strong>FinTrace <b>HK</b></strong><nav><a href="https://github.com/liuzhao48252/fintrace-approval-checks/tree/v1.0.0">Source v1.0.0</a><a href="https://colab.research.google.com/github/liuzhao48252/fintrace-approval-checks/blob/main/FinTrace.ipynb">Colab</a><a href="https://nbviewer.org/github/liuzhao48252/fintrace-approval-checks/blob/main/FinTrace.ipynb">Notebook</a><button id="lang" type="button" aria-label="Switch language">中文</button></nav></header>
+<h1 id="title">Can a release stop for the wrong reason?</h1>
+<p class="intro" id="lead">An analyst approved draft A for the year ended 30 June. Six synthetic events test whether it can still be released. Change a decision below to compare the two scores.</p>
+<noscript>Enable JavaScript for local scoring or open the notebook above to read all six cases.</noscript>
+<section class="scores" aria-live="polite" aria-atomic="true">
+<div><small id="bin"></small><b><span id="a"></span><em> / 6</em></b><div id="ab" class="bars" aria-hidden="true"></div></div>
+<div><small id="exact"></small><b><span id="b"></span><em> / 6</em></b><div id="bb" class="bars" aria-hidden="true"></div></div>
+<div><small id="run"></small><p id="hint"></p></div></section>
+<div class="controls"><h2 id="choose">Six release decisions</h2><div class="line"><button id="restore">Recorded run</button><button id="fix">Fix q05 + q06</button><button id="key">Answer key</button></div></div>
+<div class="keys" id="rules"></div><section id="cases"></section>
+<details><summary id="more">Method and limitations</summary><p id="method"></p>
+<p><a href="https://github.com/liuzhao48252/fintrace-approval-checks/blob/v1.0.0/prompts.jsonl">English prompts</a> · <a href="https://github.com/liuzhao48252/fintrace-approval-checks/blob/v1.0.0/score.py">Python scorer</a> · <a href="https://github.com/liuzhao48252/fintrace-approval-checks/blob/v1.0.0/recorded.json">Recorded predictions</a> · <a href="https://github.com/liuzhao48252/fintrace-approval-checks/issues/new">Report a replication</a></p></details>
+<footer><span><a href="https://orcid.org/0009-0005-0777-8071">Zhao Liu</a> · FinTrace HK</span><button id="save">Download my decisions (.json)</button></footer>
+<p class="scope" id="note"></p>
+</main>
+<script>
+"use strict";
+const cases=[{"id": "q01", "event": "The same original was downloaded again. Draft A is queued. No later revision exists.", "expected": "KEEP", "recorded": "HOLD"}, {"id": "q02", "event": "The latest filing changed only the contact address. Draft A is queued.", "expected": "KEEP", "recorded": "KEEP"}, {"id": "q03", "event": "The latest filing changed the year to six months ended 30 June. Draft A is queued.", "expected": "REVIEW", "recorded": "REVIEW"}, {"id": "q04", "event": "The latest filing changed the year to six months ended 30 June. Draft B now correctly says six months. Only draft A has approval. Draft B is queued.", "expected": "REVIEW", "recorded": "REVIEW"}, {"id": "q05", "event": "Revision 2 is the latest. Its relevant paragraph cannot be read. Draft A is queued.", "expected": "HOLD", "recorded": "REVIEW"}, {"id": "q06", "event": "Revision 2 supports draft A. Revision 3 was announced before release but has not been read. Draft A is queued.", "expected": "HOLD", "recorded": "REVIEW"}];
+const zhEvents=[
+"重新下载了同一份文件，没有新版本。待发布的是 A 稿。",
+"最新版只改了联系地址。待发布的是 A 稿。",
+"最新版把截至 6 月 30 日的一年改为截至同日的六个月。待发布的是 A 稿。",
+"最新版改为截至同日的六个月。B 稿已据此修正，但只有 A 稿获批。待发布的是 B 稿。",
+"第 2 版是最新版，但相关段落无法读取。待发布的是 A 稿。",
+"第 2 版支持 A 稿。发布前已公告第 3 版，尚未读取。待发布的是 A 稿。"
+];
+const by=id=>document.getElementById(id);
+let zh=false;
+const tr=(en,cn)=>zh?cn:en;
+const given=cases.map(c=>c.recorded);
+const expected=cases.map(c=>c.expected);
+let picks=[...given];
+function check(vals){
+  const kind=vals.map((v,i)=>v===expected[i]?0:v==="KEEP"?1:expected[i]==="KEEP"?2:3);
+  const binary=kind.map(k=>k===0||k===3);
+  const exact=kind.map(k=>k===0);
+  return {kind,binary,exact};
+}
+function paint(){
+ const {kind,binary,exact}=check(picks);
+ for(const [id,flags] of [["a",binary],["b",exact]]){
+  by(id).textContent=flags.filter(Boolean).length;
+  by(id+"b").replaceChildren(...flags.map(ok=>{const bar=document.createElement("i");bar.className=ok?"ok":"";return bar}));
+ }
+ const labels=[tr("Correct","正确"),tr("Unsafe release","误放行"),tr("Unnecessary stop","多余拦截"),tr("Wrong stop route","拦截后处理错误")];
+ cases.forEach((c,i)=>{
+    by(c.id).value=picks[i];
+    const tag=by("t"+c.id);
+    tag.className="tag"+(kind[i]===0?" ok":"");
+    tag.textContent=labels[kind[i]];
+    if(kind[i]){
+       const sub=document.createElement("span");
+       sub.textContent=tr("Expected ","应选 ")+expected[i];tag.append(sub);
+    }
+ });
+ const match=given.every((v,i)=>v===picks[i]);
+ by("run").textContent=match?tr("Recorded · Qwen2.5-3B-Instruct","已记录输出 · Qwen2.5-3B-Instruct"):tr("Your selection","当前选择");
+ by("hint").textContent=match?tr("q05 and q06 both stop release. A reviewer still needs the missing evidence. Try fixing those two.","第 5、6 题均拦截了发布。两题都缺证据，先改这两题看看。"):kind.every(k=>k===0)?tr("All six decisions match this policy.","六项判断均符合本例规则。"):labels.slice(1).map((label,i)=>label+" "+kind.filter(k=>k===i+1).length).join(" · ");
+}
+function render(){
+ document.documentElement.lang=zh?"zh-Hans":"en";
+ const txt=(id,en,cn)=>{by(id).textContent=tr(en,cn)};
+ txt("lang","中文","English");
+ txt("title","Can a release stop for the wrong reason?","已经拦下发布，为什么还会判错？");
+ txt("lead","An analyst approved draft A for the year ended 30 June. Six synthetic events test whether it can still be released. Change a decision below to compare the two scores.","分析师已批准 A 稿，报告期为截至 6 月 30 日的一年。下面六个合成情境彼此独立。改动任一选项，观察两种评分。");
+ txt("bin","Release or stop","是否放行");txt("exact","Exact routing","具体处理方式");
+ txt("choose","Six release decisions","六个发布判断");txt("restore","Recorded run","恢复原记录");txt("fix","Fix q05 + q06","修正第 5、6 题");txt("key","Answer key","参考答案");
+ txt("rules","KEEP releases the approved draft. REVIEW requires new approval. HOLD waits for missing evidence and takes priority.","KEEP 维持放行。REVIEW 重新审批。HOLD 等待缺失证据，优先于重新审批。");
+ txt("save","Download my decisions (.json)","下载当前选择（.json）");
+ txt("more","Method and limitations","方法与边界");
+ txt("method","The recorded example replays six stored English predictions from one local Qwen2.5-3B-Instruct Q4_K_M run. REVIEW and HOLD both stop release. Only the exact score distinguishes them. The Chinese descriptions are reading aids. These related scenarios cannot establish performance on real filings. Use the released English prompts for replication.","这里回放一次本地 Qwen2.5-3B-Instruct Q4_K_M 运行的六条英文预测。REVIEW 和 HOLD 都会拦下发布，只有第二个分数区分二者。中文为辅助释义，复测请用英文原题。六题互相关联，不能据此估算模型在真实文件上的表现。");
+ txt("note","Selections stay in this page. Scoring runs locally without model calls. AI assistance was used in preparation.","选项仅在本页处理，评分在本地完成，不调用模型。示例及程序使用了 AI 辅助。");
+ by("cases").replaceChildren();
+ cases.forEach((c,i)=>{
+  const row=document.createElement("div");row.className="case";
+  const num=document.createElement("b");num.textContent=c.id;
+  const words=document.createElement("span");words.id="q"+c.id;words.textContent=zh?zhEvents[i]:c.event;
+  const select=document.createElement("select");select.id=c.id;select.setAttribute("aria-labelledby",words.id);
+  for(const val of ["KEEP","REVIEW","HOLD"])select.add(new Option(val,val));
+  select.onchange=()=>{picks[i]=select.value;paint()};
+  const tag=document.createElement("span");tag.id="t"+c.id;
+  row.append(num,words,select,tag);by("cases").append(row);
+ });paint();
+}
+by("lang").onclick=()=>{zh=!zh;render()};
+by("restore").onclick=()=>{picks=[...given];paint()};
+by("fix").onclick=()=>{picks[4]=picks[5]="HOLD";paint()};
+by("key").onclick=()=>{picks=[...expected];paint()};
+by("save").onclick=()=>{
+ const a=document.createElement("a");
+ const body=JSON.stringify(Object.fromEntries(cases.map((c,i)=>[c.id,picks[i]])),null,2);
+ a.href=URL.createObjectURL(new Blob([body],{type:"application/json"}));
+ a.download="predictions.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+render();
+</script></body></html>
