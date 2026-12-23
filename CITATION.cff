@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this version and include the commit identifier when reporting a run."
+type: software
+title: "FinTrace HK — Approval checks after a filing revision"
+authors:
+  - family-names: "Liu"
+    given-names: "Zhao"
+    orcid: "https://orcid.org/0009-0005-0777-8071"
+version: "1.0.0"
+date-released: "2026-12-23"
+repository-code: "https://github.com/liuzhao48252/fintrace-approval-checks"
+abstract: "Six synthetic events and an offline scorer separating publication stops from routing decisions."
