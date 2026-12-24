@@ -4,6 +4,10 @@ An analyst approves a note for the year ended 30 June. The issuer changes **the 
 
 This diagnostic separates two questions. Should publication stop? If so, can the reviewer evaluate a change now, or must the system first obtain missing evidence?
 
+[Try the interactive demo](https://liuzhao48252.github.io/fintrace-approval-checks/) · [Open the notebook](FinTrace.ipynb) · [Inspect the six prompts](prompts.jsonl)
+
+In the demo, change the last two predictions from REVIEW to HOLD. The binary score stays at 5/6 while the routing score rises from 3/6 to 5/6. A stop decision can hide a routing error.
+
 ## Reproduce the recorded scores
 
 Use Python 3.9 or later from the repository root. Scoring runs offline with the standard library.
@@ -31,6 +35,26 @@ The recorded run gets **5/6** binary decisions and **3/6** exact routes right. I
 3. Run `python3 score.py predictions.json`. Missing, extra or duplicate IDs and malformed labels invalidate a run. The tests compare both scores against direct counts for all 729 valid label vectors.
 
 The fixture allows KEEP only for an unchanged, supported approval. REVIEW requires a material change or an unapproved draft. HOLD takes precedence if relevant evidence is missing or stale. Both REVIEW and HOLD stop publication. [Expected answers](expected.json) encode this policy.
+
+## Compare another model
+
+The optional [runner](run_model.py) defaults to offline replay. A live run sends each synthetic prompt in a fresh request. It withholds IDs and expected labels, stops on invalid output and refuses to overwrite a predictions file.
+
+```sh
+python3 run_model.py
+python3 run_model.py --provider local --model MODEL_ID --port 8080 --out local.json
+python3 score.py local.json
+```
+
+The local mode expects a chat completions server at 127.0.0.1 and sends no API key. Replace MODEL_ID with the name served locally. This wrapper does not guarantee the original llama.cpp configuration.
+
+The optional [Grok Responses API](https://docs.grok.com/developers/model-capabilities/text/comparison) adapter requires an authorized API account, a valid model ID and GROK_API_KEY in your environment. With the explicit flag below it sends the six prompts to api.grok.com. **Charges may apply.** This adapter has mock protocol tests only. No Grok score is claimed.
+
+```sh
+python3 run_model.py --provider grok --model MODEL_ID --allow-remote --out grok.json
+```
+
+Keep credentials and raw logs outside the repository. Compare runs with the same prompts and publish the model revision and settings alongside the two scores. Different providers may use different decoding defaults.
 
 ## Provenance and limits
 
